@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  www.openfoam.com
+    \\  /    A nd           | Version:  2606
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+application     pimpleFoam;
+
+startFrom       latestTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         0.6;
+
+deltaT          0.0005;
+
+writeControl    timeStep;
+writeInterval   1;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable true;
+
+adjustTimeStep  yes;
+maxCo           0.60;
+maxDeltaT       0.0005;
+// This tells OpenFOAM to automatically parse out the pressure values for your MATLAB solver
+functions
+{
+    surfacePressureExtract
+    {
+        type            probes;
+        libs            (sampling);
+        writeControl    timeStep;
+        writeInterval   1;
+
+        // Probes positioned just above the wing's upper surface,
+        // following the NACA 0012 thickness distribution (chord = 0.3 m)
+        probeLocations
+        (
+            (0.05 0.0187 0.05)
+            (0.10 0.0199 0.05)
+            (0.15 0.0178 0.05)
+            (0.20 0.0139 0.05)
+        );
+
+        fields
+        (
+            p
+        );
+    }
+}
